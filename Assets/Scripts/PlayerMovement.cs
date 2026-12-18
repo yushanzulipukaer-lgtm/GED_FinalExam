@@ -1,5 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
+using UnityEditor.ShaderGraph.Internal;
+using UnityEditor.ShaderGraph.Serialization;
 using UnityEngine;
 
 public class PlayerMovement : MonoBehaviour
@@ -8,6 +10,10 @@ public class PlayerMovement : MonoBehaviour
     private float verticalInput;
     private Rigidbody2D rb;
     [SerializeField] private float moveSpeed = 8;
+
+    private float speedMultiplier;
+    private float speedCache;
+    private bool isDirty = true;
     void Start()
     {
         rb= GetComponent<Rigidbody2D>();
@@ -17,9 +23,28 @@ public class PlayerMovement : MonoBehaviour
     {
         horizontalInput = Input.GetAxisRaw("Horizontal");
         verticalInput = Input.GetAxisRaw("Vertical");
+        if(Input.GetKeyDown(KeyCode.K))
+            SetSpeedMultiplier(2f);
+        if(Input.GetKeyDown(KeyCode.L))
+            SetSpeedMultiplier(1f);
     }
     private void FixedUpdate()
     {
-        rb.velocity = new Vector2(horizontalInput * moveSpeed, verticalInput * moveSpeed);
+        rb.velocity = new Vector2(horizontalInput * GetMoveSpeed(), verticalInput * GetMoveSpeed());
+    }
+
+    public void SetSpeedMultiplier(float multiplier)
+    {
+        speedMultiplier = multiplier;
+        isDirty = true;
+    }
+    public float GetMoveSpeed()
+    {
+        if(isDirty)
+        {
+            speedCache = speedMultiplier * moveSpeed;
+            isDirty = false;
+        }
+        return speedCache;
     }
 }

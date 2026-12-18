@@ -8,6 +8,10 @@ public class PausedState : IState
     {
         Time.timeScale = 0f;
     }
+    public void Tick()
+    {
+
+    }
     public void Exit()
     {
         Time.timeScale = 1f;

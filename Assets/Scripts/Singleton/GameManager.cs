@@ -8,6 +8,7 @@ public class GameManager : Singleton<GameManager>
     [SerializeField] SpawnFactory redEnemyFactoy;
     [SerializeField] SpawnFactory yellowEnemyFactoy;
     private IState currentState;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -17,14 +18,11 @@ public class GameManager : Singleton<GameManager>
     // Update is called once per frame
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Alpha1))
-            SpawnRedEnemy();
-        if (Input.GetKeyDown(KeyCode.Alpha2))
-            SpawnYellowEnemy();
         if (Input.GetKeyDown(KeyCode.O))
             ChangeState(new PlayingState());
         if (Input.GetKeyDown(KeyCode.P))
             ChangeState(new PausedState());
+        currentState?.Tick();
     }
     public void SpawnRedEnemy()
     {
