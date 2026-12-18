@@ -6,6 +6,7 @@ public abstract class Enemy : MonoBehaviour
 {
     public abstract int GetScore();
     public abstract void Attack();
+    protected EnemyPool pool;
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
@@ -13,7 +14,12 @@ public abstract class Enemy : MonoBehaviour
         {
             int score = GetScore();
             ScoreManager.Instance.AddScore(score);
-            Destroy(gameObject);
+            pool.ReturnPool(this);
         }
+    }
+
+    public void SetPool(EnemyPool enemyPool)
+    {
+        pool = enemyPool;
     }
 }

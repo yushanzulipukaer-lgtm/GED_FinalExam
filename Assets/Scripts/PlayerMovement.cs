@@ -11,8 +11,8 @@ public class PlayerMovement : MonoBehaviour
     private Rigidbody2D rb;
     [SerializeField] private float moveSpeed = 8;
 
-    private float speedMultiplier;
-    private float speedCache;
+    private float speedMultiplier = 1f;
+    private float speedCache = 1f;
     private bool isDirty = true;
     void Start()
     {

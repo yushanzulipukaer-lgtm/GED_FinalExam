@@ -4,11 +4,11 @@ using UnityEngine;
 
 public class YellowEnemyFactory : SpawnFactory
 {
-    [SerializeField] Enemy redEnemyPrefab;
+    [SerializeField] EnemyPool pool;
     [SerializeField] Transform position;
     public override Enemy SpawnEnemy()
     {
-        Enemy enemy = Instantiate(redEnemyPrefab, position);
+        Enemy enemy = pool.GetEnemy(position);
         return enemy;
     }
 }
