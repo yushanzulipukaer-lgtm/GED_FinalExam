@@ -1,5 +1,4 @@
-using System.Collections;
-using System.Collections.Generic;
+using DG.Tweening;
 using TMPro;
 using UnityEngine;
 
@@ -20,5 +19,8 @@ public class ScoreUI : MonoBehaviour
     private void UIUpdate(int score)
     {
         scoreUI.text = "Current Score: " + score.ToString();
+        scoreUI.transform.DOKill();
+        scoreUI.transform.localScale = Vector3.one;
+        scoreUI.transform.DOPunchScale(new Vector3(0.2f, 0.2f, 0f), 0.4f, 4, 0.5f);
     }
 }
