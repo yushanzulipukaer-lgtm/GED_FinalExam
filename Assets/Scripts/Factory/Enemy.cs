@@ -9,9 +9,11 @@ public abstract class Enemy : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if(collision.gameObject.CompareTag("Projectile"))
+        if(collision.gameObject.CompareTag("Player"))
         {
-
+            int score = GetScore();
+            ScoreManager.Instance.AddScore(score);
+            Destroy(gameObject);
         }
     }
 }

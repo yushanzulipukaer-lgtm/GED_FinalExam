@@ -2,17 +2,13 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class RedEnemyFactory : MonoBehaviour
+public class RedEnemyFactory : SpawnFactory
 {
-    // Start is called before the first frame update
-    void Start()
+    [SerializeField] Enemy redEnemyPrefab;
+    [SerializeField] Transform position;
+    public override Enemy SpawnEnemy()
     {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
+        Enemy enemy = Instantiate(redEnemyPrefab, position);
+        return enemy;
     }
 }
